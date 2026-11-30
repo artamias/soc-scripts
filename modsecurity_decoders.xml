@@ -1,0 +1,6 @@
+<decoder name="modsecurity_decoder">
+    <parent>json</parent>
+    <prematch>^{"transaction":</prematch>
+    <plugin_decoder>JSON_Decoder</plugin_decoder>
+    <use_own_name>true</use_own_name>
+</decoder>
