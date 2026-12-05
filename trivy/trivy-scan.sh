@@ -7,7 +7,7 @@ SOC_LOG="$REPORT_DIR/trivy.log"
 
 # Directory project yg di scan
 APPS_DIR=(
-    "/path/to/project"
+    "/home/apps-hris/be"
 )
 
 # Scan setiap directory

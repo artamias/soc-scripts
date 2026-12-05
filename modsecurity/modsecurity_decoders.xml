@@ -1,3 +1,4 @@
+<!-- ModSecurity Decoder -->
 <decoder name="modsecurity_decoder">
     <parent>json</parent>
     <prematch>^{"transaction":</prematch>
