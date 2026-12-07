@@ -7,7 +7,7 @@ import requests
 import logging
 
 logging.basicConfig(
-    filename="/var/ossec/logs/custom-trivy-webhook.log",
+    filename="/var/ossec/logs/custom-webhook.log",
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s"
 )
@@ -42,25 +42,9 @@ def main():
         data = alert.get("data", {})
 
         payload = {
-            "rule": {
-                "level": rule.get("level"),
-                "description": rule.get("description"),
-            },
-            "agent": {
-                "ip": agent.get("ip"),
-                "name": agent.get("name"),
-                "id": agent.get("id"),
-            },
-            "data": {
-                "project": data.get("project"),
-                "target": data.get("target"),
-                "vulnerability_id": data.get("vulnerability_id"),
-                "package": data.get("package"),
-                "version": data.get("version"),
-                "fixed_version": data.get("fixed_version"),
-                "severity": data.get("severity"),
-                "title": data.get("title"),
-            },
+            "rule": rule,
+            "agent": agent,
+            "data": data,
         }
 
         logging.info("Sending webhook to: %s", webhook_url)
