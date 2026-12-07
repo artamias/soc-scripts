@@ -7,7 +7,7 @@ import requests
 import logging
 
 logging.basicConfig(
-    filename="/var/ossec/logs/custom-beeceptor.log",
+    filename="/var/ossec/logs/custom-trivy-webhook.log",
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s"
 )
